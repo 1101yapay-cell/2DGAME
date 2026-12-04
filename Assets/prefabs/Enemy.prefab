@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 6181241650410978482}
   - component: {fileID: 87203696240015040}
   - component: {fileID: 4941455916452190118}
+  - component: {fileID: 3251028107038681926}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -387,6 +388,21 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &3251028107038681926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1885682808709427137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b45a42d6e5c9b44180889c1dbd65581, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyGrowthModule
+  healthDelta: 10
+  damageDelta: 2
+  moveSpeedDelta: 1
 --- !u!1 &2561012722389639875
 GameObject:
   m_ObjectHideFlags: 0
