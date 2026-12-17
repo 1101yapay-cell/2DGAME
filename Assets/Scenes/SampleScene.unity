@@ -137,7 +137,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &115684662
 RectTransform:
   m_ObjectHideFlags: 0
@@ -234,9 +234,9 @@ GameObject:
   - component: {fileID: 141701320}
   - component: {fileID: 141701322}
   - component: {fileID: 141701323}
-  - component: {fileID: 141701324}
-  - component: {fileID: 141701325}
   - component: {fileID: 141701326}
+  - component: {fileID: 141701327}
+  - component: {fileID: 141701328}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -399,41 +399,6 @@ MonoBehaviour:
   movementThreshold: 0.05
   facingThreshold: 0.05
   spriteFacesRightByDefault: 1
---- !u!114 &141701324
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 141701314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f12203fd1bf12e241ba5a35e3cd2d581, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerExperience
-  firstLevelRequirement: 5
---- !u!114 &141701325
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 141701314}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c895cb05e9a0117449f86f925dbb319a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgradeRewardView
-  panel: {fileID: 0}
-  heading: {fileID: 0}
-  buttons:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  labels:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
 --- !u!114 &141701326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -447,6 +412,40 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerExperience
   firstLevelRequirement: 5
+--- !u!114 &141701327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141701314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a810eb1aa923de34f9a307e54d7ab5dc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeRewardView
+  panel: {fileID: 0}
+  heading: {fileID: 0}
+  buttons:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  labels:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+--- !u!114 &141701328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 141701314}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fc5db22f27523348b32654509d67894, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerUpgradeStats
 --- !u!1 &157489717
 GameObject:
   m_ObjectHideFlags: 0
@@ -496,7 +495,6 @@ GameObject:
   - component: {fileID: 224596795}
   - component: {fileID: 224596794}
   - component: {fileID: 224596793}
-  - component: {fileID: 224596798}
   - component: {fileID: 224596797}
   m_Layer: 5
   m_Name: Canvas
@@ -598,44 +596,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 224596792}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c895cb05e9a0117449f86f925dbb319a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgradeRewardView
-  panel: {fileID: 115684661}
-  heading: {fileID: 0}
-  buttons:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  labels:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
---- !u!114 &224596798
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 224596792}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3a8d5a78cedbefa45b31bd81e3eb4fc5, type: 3}
+  m_Script: {fileID: 11500000, guid: 17eb7d18c1c4060418fd198b0892ff38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelUpRewardController
-  gameManager: {fileID: 0}
+  gameManager: {fileID: 824950412}
   player: {fileID: 141701320}
-  upgradeStats: {fileID: 0}
-  levelUpPanel: {fileID: 0}
+  upgradeStats: {fileID: 141701328}
+  levelUpPanel: {fileID: 115684661}
   choiceCards:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 2469279535144853782}
+  - {fileID: 1050260873}
+  - {fileID: 1105417599}
   pendingCountText: {fileID: 0}
   rewards:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: b0f94765803406a4d9b90b2fbd8ba9ae, type: 2}
+  - {fileID: 11400000, guid: eef174ae348b0ad4b9654d996646f3a8, type: 2}
+  - {fileID: 11400000, guid: e14b4906dc219b0439689025fc33bfda, type: 2}
 --- !u!1 &292903225
 GameObject:
   m_ObjectHideFlags: 0
@@ -1679,7 +1655,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchorMin.x
@@ -1687,7 +1663,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_SizeDelta.x
@@ -1727,11 +1703,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 600
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -360
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1907,7 +1883,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchorMin.x
@@ -1915,7 +1891,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_SizeDelta.x
@@ -1955,11 +1931,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -360
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2652,8 +2628,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1727473620}
-  - component: {fileID: 1727473623}
   - component: {fileID: 1727473622}
+  - component: {fileID: 1727473623}
   - component: {fileID: 1727473621}
   m_Layer: 5
   m_Name: 'ExpBar '
@@ -3015,7 +2991,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchorMin.x
@@ -3023,7 +2999,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_SizeDelta.x
@@ -3063,11 +3039,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 200
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -360
       objectReference: {fileID: 0}
     - target: {fileID: 90248359426079404, guid: 66f5f7081e3780f4c81fe9dfeac57c2d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
