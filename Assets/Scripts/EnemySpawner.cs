@@ -21,7 +21,8 @@ public sealed class EnemySpawner : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (Time.time < nextSpawnTime || enemyPool == null || groundController == null)
+        if (Time.timeScale <= 0f || (GameManager.Instance != null && GameManager.Instance.IsGameOver) ||
+            Time.time < nextSpawnTime || enemyPool == null || groundController == null)
         {
             return;
         }

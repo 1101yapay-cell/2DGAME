@@ -1,71 +1,74 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 [DisallowMultipleComponent]
 public sealed class GameManager : MonoBehaviour
 {
-    public static GameManager Instance
-    {
-        get;
-        private set;
-    }
+    private const int ExperiencePerEnemy = 1;
 
-    [Header("Player")]
-    [SerializeField]
+    public static GameManager Instance { get; private set; }
+
+    [Header("玩家")]
+    [SerializeField, Tooltip("場景中的玩家單位。")]
     private PlayerUnit player;
 
-    private readonly HashSet<EnemyUnit> enemies =
-        new HashSet<EnemyUnit>();
+    private readonly HashSet<EnemyUnit> enemies = new();
 
     public PlayerUnit Player => player;
+    public int EnemyCount => enemies.Count;
+    public int KillCount { get; private set; }
+    public bool IsGameOver { get; private set; }
 
-    public int EnemyCount =>
-        enemies.Count;
+    public event Action GameOverStarted;
 
     private void Awake()
     {
-        InitializeSingleton();
-        ValidatePlayer();
+        if (Instance != null && Instance != this)
+        {
+            Debug.LogWarning("場景中存在重複的 GameManager，將移除重複物件。", this);
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        ValidateConfiguration();
+    }
+
+    private void OnEnable()
+    {
+        if (Instance != this || player == null)
+        {
+            return;
+        }
+
+        player.Died += HandlePlayerDeath;
+    }
+
+    private void OnDisable()
+    {
+        if (player != null)
+        {
+            player.Died -= HandlePlayerDeath;
+        }
     }
 
     private void OnDestroy()
     {
+        foreach (EnemyUnit enemy in enemies)
+        {
+            if (enemy != null)
+            {
+                enemy.Died -= HandleEnemyDeath;
+            }
+        }
+
+        enemies.Clear();
+
         if (Instance == this)
         {
             Instance = null;
         }
-    }
-
-    private void InitializeSingleton()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-            return;
-        }
-
-        if (Instance == this)
-        {
-            return;
-        }
-
-        Debug.LogWarning(
-            "場景中存在重複的 GameManager，將移除重複物件。",
-            this);
-
-        Destroy(gameObject);
-    }
-
-    private void ValidatePlayer()
-    {
-        if (player != null)
-        {
-            return;
-        }
-
-        Debug.LogError(
-            "GameManager 尚未設定 PlayerUnit。",
-            this);
     }
 
     public PlayerUnit GetPlayer()
@@ -73,25 +76,65 @@ public sealed class GameManager : MonoBehaviour
         return player;
     }
 
-    public void RegisterEnemy(
-        EnemyUnit enemy)
+    public void RegisterEnemy(EnemyUnit enemy)
     {
-        if (enemy == null)
+        if (enemy == null || !enemies.Add(enemy))
         {
             return;
         }
 
-        enemies.Add(enemy);
+        enemy.Died += HandleEnemyDeath;
     }
 
-    public void UnregisterEnemy(
-        EnemyUnit enemy)
+    public void UnregisterEnemy(EnemyUnit enemy)
     {
-        if (enemy == null)
+        if (enemy == null || !enemies.Remove(enemy))
         {
             return;
         }
 
-        enemies.Remove(enemy);
+        enemy.Died -= HandleEnemyDeath;
+    }
+
+    private void HandleEnemyDeath(EnemyUnit enemy)
+    {
+        if (IsGameOver || player == null || player.IsDead)
+        {
+            return;
+        }
+
+        KillCount++;
+        player.AddExperience(ExperiencePerEnemy);
+        Debug.Log($"擊殺 {enemy.name}，獲得 {ExperiencePerEnemy} EXP。", this);
+    }
+
+    public void HandlePlayerDeath(PlayerUnit deadPlayer)
+    {
+        if (IsGameOver || deadPlayer == null || deadPlayer != player)
+        {
+            return;
+        }
+
+        IsGameOver = true;
+        Debug.Log("玩家死亡，準備切換到結果階段。", this);
+        GameOverStarted?.Invoke();
+    }
+
+    [ContextMenu("課堂測試：玩家死亡")]
+    private void TestPlayerDeath()
+    {
+        if (Application.isPlaying && !IsGameOver && player != null && !player.IsDead)
+        {
+            player.TakeDamage(player.CurrentHealth);
+        }
+    }
+
+    private void ValidateConfiguration()
+    {
+        if (player == null)
+        {
+            Debug.LogError("GameManager 尚未設定 PlayerUnit。", this);
+        }
     }
 }
+

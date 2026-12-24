@@ -83,15 +83,7 @@ public sealed class DeadModule : MonoBehaviour
             return;
         }
 
-        PlayerUnit player = GameManager.Instance != null
-            ? GameManager.Instance.GetPlayer()
-            : null;
-
-        if (player != null)
-        {
-            player.AddExperience(1);
-        }
-
+        // 擊殺數與 EXP 由 GameManager 統一處理；這裡只回收敵人。
         TriggerDeath();
     }
 }
